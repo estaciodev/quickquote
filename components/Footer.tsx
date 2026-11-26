@@ -1,0 +1,136 @@
+"use client";
+
+import { useSiteConfig } from "@/components/SiteConfigProvider";
+import { ClockIcon, ExternalLinkIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon } from "@/components/Icons";
+
+export default function Footer({ compact = false }: { compact?: boolean }) {
+  const config = useSiteConfig();
+  const c = config.contact;
+
+  if (compact) {
+    return (
+      <footer className="shrink-0 hidden lg:block bg-slate-950 text-slate-400 border-t border-slate-800/80">
+        <div className="max-w-7xl mx-auto px-5 h-8 flex items-center justify-between gap-4 text-[11px]">
+          <div className="flex items-center gap-3 min-w-0 truncate">
+            <span className="inline-flex items-center gap-1 text-emerald-400 font-medium shrink-0">
+              <ShieldCheckIcon className="h-3.5 w-3.5" />
+              Cotización gratis y sin compromiso
+            </span>
+            {c.address && (
+              <>
+                <span className="text-slate-700">·</span>
+                <span className="inline-flex items-center gap-1 truncate">
+                  <MapPinIcon className="h-3 w-3 text-amber-400 shrink-0" />
+                  <span className="truncate">{c.address}</span>
+                </span>
+              </>
+            )}
+            {c.hours && (
+              <>
+                <span className="text-slate-700 hidden xl:inline">·</span>
+                <span className="hidden xl:inline-flex items-center gap-1 shrink-0">
+                  <ClockIcon className="h-3 w-3 text-amber-400" />
+                  {c.hours}
+                </span>
+              </>
+            )}
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            {c.mapsUrl && (
+              <a
+                href={c.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-semibold transition"
+              >
+                Google Maps
+                <ExternalLinkIcon className="h-3 w-3" />
+              </a>
+            )}
+            <span className="font-mono text-[10px] text-slate-500">
+              © {new Date().getFullYear()} {config.businessName}
+            </span>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
+  return (
+    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 mt-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-8 border-b border-slate-800/80">
+          <div className="space-y-2.5">
+            <p className="font-bold text-white text-base tracking-tight">{config.businessName}</p>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              Servicio automotriz multimarca con atención transparente y cotizaciones rápidas directo a tu WhatsApp.
+            </p>
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 pt-1">
+              <ShieldCheckIcon className="h-4 w-4 shrink-0" />
+              <span>Cotización sin costo ni compromiso</span>
+            </div>
+          </div>
+
+          <div className="space-y-2.5 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Ubicación y horario</p>
+            {c.address && (
+              <p className="flex items-start gap-2.5 text-slate-300">
+                <MapPinIcon className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>{c.address}</span>
+              </p>
+            )}
+            {c.hours && (
+              <p className="flex items-start gap-2.5 text-slate-300">
+                <ClockIcon className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>{c.hours}</span>
+              </p>
+            )}
+            {c.mapsUrl && (
+              <a
+                href={c.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition pt-1"
+              >
+                Ver ubicación en Google Maps
+                <ExternalLinkIcon className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+
+          <div className="space-y-2.5 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Contacto directo</p>
+            {c.phone && (
+              <p>
+                <a
+                  href={`tel:${c.phone.replace(/\s/g, "")}`}
+                  className="inline-flex items-center gap-2.5 text-slate-200 hover:text-white transition font-mono text-sm"
+                >
+                  <PhoneIcon className="h-4 w-4 text-amber-400 shrink-0" />
+                  {c.phone}
+                </a>
+              </p>
+            )}
+            {c.email && (
+              <p className="text-slate-400">
+                <a href={`mailto:${c.email}`} className="hover:text-white transition">
+                  {c.email}
+                </a>
+              </p>
+            )}
+            {c.responseTime && (
+              <p className="text-xs text-emerald-400/90 font-medium pt-1">{c.responseTime}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+          <p>No almacenamos tus datos personales: tu solicitud se abre directamente en tu WhatsApp.</p>
+          <p className="font-mono text-[11px] text-slate-500">
+            © {new Date().getFullYear()} {config.businessName}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

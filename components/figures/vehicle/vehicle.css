@@ -1,0 +1,196 @@
+.iso.qq-anatomy[data-theme="light"] {
+  --anatomy-card: #ffffff;
+  --anatomy-paper: #ffffff;
+  --anatomy-face: #ffffff;
+  --anatomy-top: #ffffff;
+  --anatomy-shade-0: #cbd5e1;
+  --anatomy-shade-1: #dbe2ec;
+  --anatomy-shade-2: #e9eef5;
+  --anatomy-shade-3: #f4f6fa;
+  --anatomy-lit-top: #eff6ff;
+  --anatomy-lit-shade: #dbeafe;
+  --anatomy-hi: #0f172a;
+  --anatomy-mid: #475569;
+  --anatomy-lo: #94a3b8;
+  --anatomy-faint: #cbd5e1;
+  --anatomy-lit: #1d4ed8;
+  --anatomy-halo: #475569;
+  --anatomy-halo-opacity: 0.22;
+  --anatomy-dot: #1e293b;
+  --anatomy-red: #dc2626;
+  --anatomy-green: #059669;
+  --anatomy-blue: #1d4ed8;
+  --anatomy-weight: 1.05px;
+}
+
+.qq-anatomy .vq-canvas {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8fafc 100%);
+  padding: 6px 8px 18px;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+}
+
+.qq-anatomy.qq-compact .vq-canvas {
+  padding: 2px 6px 4px;
+}
+
+.qq-anatomy .iso-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qq-anatomy .iso-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Recessed curved wheel-well arches behind near wheels */
+.qq-anatomy .vq-well {
+  fill: #334155;
+  fill-opacity: 0.2;
+  stroke: var(--anatomy-mid);
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Tire rubber tones: modern low-profile dark slate contrast */
+.qq-anatomy .vq-tire .iso-fill {
+  fill: #cfd8e3;
+}
+.qq-anatomy .vq-tire .iso-shade[data-shade="0"] {
+  fill: #7c8ba1;
+}
+.qq-anatomy .vq-tire .iso-shade[data-shade="1"] {
+  fill: #94a3b8;
+}
+.qq-anatomy .vq-tire .iso-shade[data-shade="2"] {
+  fill: #b0bccd;
+}
+.qq-anatomy .vq-tire .iso-shade[data-shade="3"] {
+  fill: #c6d0de;
+}
+.qq-anatomy .vq-tire .iso-top {
+  fill: #b6c2d2;
+}
+
+/* Glass windows & panoramic windshields */
+.qq-anatomy .vq-glass {
+  fill: #c9d9ee;
+  fill-opacity: 0.88;
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.95px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.qq-anatomy .vq-glass[data-active="ac"] {
+  fill: #7dd3fc;
+  fill-opacity: 0.9;
+  stroke: #0284c7;
+  stroke-width: 1.25px;
+}
+
+/* Modern dark front grille & lower intake */
+.qq-anatomy .vq-grille-fill {
+  fill: #334155;
+  fill-opacity: 0.14;
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.95px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Brake calipers inside rims */
+.qq-anatomy .vq-caliper {
+  fill: #cbd5e1;
+  stroke: var(--anatomy-lo);
+  stroke-width: 0.7px;
+  vector-effect: non-scaling-stroke;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.qq-anatomy .vq-caliper[data-hot="true"] {
+  fill: #ef4444;
+  stroke: #b91c1c;
+  stroke-width: 1.15px;
+}
+
+/* Headlight glow when electric / RTV active */
+.qq-anatomy .vq-lamp {
+  fill: #f8fafc;
+  fill-opacity: 0.75;
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.95px;
+  vector-effect: non-scaling-stroke;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.qq-anatomy .vq-lamp[data-on="true"] {
+  fill: #fbbf24;
+  fill-opacity: 0.95;
+  stroke: #d97706;
+  stroke-width: 1.3px;
+}
+
+/* Hood / Engine highlight overlay */
+.qq-anatomy .vq-engine-scan {
+  fill: var(--brand, #1d4ed8);
+  fill-opacity: 0.16;
+  stroke: var(--brand, #1d4ed8);
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Lavado express glistening wash sheen & sparkles */
+.qq-anatomy .vq-wash-sheen {
+  fill: #38bdf8;
+  fill-opacity: 0.16;
+  stroke: #0284c7;
+  stroke-width: 1.2px;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.qq-anatomy .vq-sparkle {
+  fill: #0ea5e9;
+  stroke: #ffffff;
+  stroke-width: 0.8px;
+}
+
+/* Wheel rim active highlight */
+.qq-anatomy .vq-rim-hot {
+  stroke: var(--brand, #1d4ed8) !important;
+  stroke-width: 1.4px !important;
+}
+
+/* Bottom subtle live status readout (no FIG corner clutter) */
+.qq-anatomy .vq-readout {
+  position: absolute;
+  bottom: 7px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  font-family: var(--anatomy-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
