@@ -33,9 +33,14 @@
   justify-content: center;
   background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f8fafc 100%);
   padding: 6px 8px 18px;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: pan-y;
   overflow: hidden;
   user-select: none;
+}
+
+.qq-anatomy .vq-canvas[data-dragging="true"] {
+  cursor: grabbing;
 }
 
 .qq-anatomy.qq-compact .vq-canvas {
@@ -59,38 +64,48 @@
 
 /* Recessed curved wheel-well arches behind near wheels */
 .qq-anatomy .vq-well {
-  fill: #334155;
-  fill-opacity: 0.2;
-  stroke: var(--anatomy-mid);
-  stroke-width: 0.9px;
+  fill: #1e293b;
+  fill-opacity: 0.22;
+  stroke: var(--anatomy-hi);
+  stroke-width: 1px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
-/* Tire rubber tones: modern low-profile dark slate contrast */
+/* Dark automotive side cladding, lower van molding & SUV fender flares */
+.qq-anatomy .vq-trim {
+  fill: #334155;
+  fill-opacity: 0.24;
+  stroke: var(--anatomy-mid);
+  stroke-width: 0.85px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Tire rubber tones: rich low-profile dark graphite contrast */
 .qq-anatomy .vq-tire .iso-fill {
-  fill: #cfd8e3;
-}
-.qq-anatomy .vq-tire .iso-shade[data-shade="0"] {
-  fill: #7c8ba1;
-}
-.qq-anatomy .vq-tire .iso-shade[data-shade="1"] {
   fill: #94a3b8;
 }
+.qq-anatomy .vq-tire .iso-shade[data-shade="0"] {
+  fill: #475569;
+}
+.qq-anatomy .vq-tire .iso-shade[data-shade="1"] {
+  fill: #64748b;
+}
 .qq-anatomy .vq-tire .iso-shade[data-shade="2"] {
-  fill: #b0bccd;
+  fill: #7c8ba1;
 }
 .qq-anatomy .vq-tire .iso-shade[data-shade="3"] {
-  fill: #c6d0de;
+  fill: #94a3b8;
 }
 .qq-anatomy .vq-tire .iso-top {
-  fill: #b6c2d2;
+  fill: #8292a8;
 }
 
 /* Glass windows & panoramic windshields */
 .qq-anatomy .vq-glass {
-  fill: #c9d9ee;
-  fill-opacity: 0.88;
+  fill: #c7d8ee;
+  fill-opacity: 0.9;
   stroke: var(--anatomy-hi);
   stroke-width: 0.95px;
   stroke-linejoin: round;
@@ -100,19 +115,35 @@
 
 .qq-anatomy .vq-glass[data-active="ac"] {
   fill: #7dd3fc;
-  fill-opacity: 0.9;
+  fill-opacity: 0.92;
   stroke: #0284c7;
   stroke-width: 1.25px;
 }
 
-/* Modern dark front grille & lower intake */
+/* Modern dark front grille & lower intake vents */
 .qq-anatomy .vq-grille-fill {
-  fill: #334155;
-  fill-opacity: 0.14;
+  fill: #1e293b;
+  fill-opacity: 0.22;
   stroke: var(--anatomy-hi);
   stroke-width: 0.95px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
+}
+
+/* Subtle rear wrap-around red taillight accent */
+.qq-anatomy .vq-taillamp {
+  fill: #ef4444;
+  fill-opacity: 0.72;
+  stroke: #991b1b;
+  stroke-width: 0.85px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill-opacity 220ms ease;
+}
+
+.qq-anatomy .vq-taillamp[data-on="true"] {
+  fill-opacity: 0.96;
+  stroke-width: 1.15px;
 }
 
 /* Brake calipers inside rims */
@@ -133,7 +164,7 @@
 /* Headlight glow when electric / RTV active */
 .qq-anatomy .vq-lamp {
   fill: #f8fafc;
-  fill-opacity: 0.75;
+  fill-opacity: 0.85;
   stroke: var(--anatomy-hi);
   stroke-width: 0.95px;
   vector-effect: non-scaling-stroke;
@@ -179,7 +210,59 @@
   stroke-width: 1.4px !important;
 }
 
-/* Bottom subtle live status readout (no FIG corner clutter) */
+/* Subtle low-opacity intuitive hand gesture cue (no text clutter) */
+@keyframes vqHandHint {
+  0%, 100% {
+    transform: translate3d(-2.5px, 0, 0);
+  }
+  50% {
+    transform: translate3d(2.5px, -1px, 0);
+  }
+}
+
+.qq-anatomy .vq-hand-cue {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #0f172a;
+  opacity: 0.26;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.qq-anatomy .vq-hand-cue svg {
+  animation: vqHandHint 2.8s ease-in-out infinite;
+}
+
+.qq-anatomy .vq-hand-cue[data-interacted="true"] {
+  opacity: 0.13;
+}
+
+.qq-anatomy .vq-hand-cue[data-interacted="true"] svg {
+  animation: none;
+}
+
+.qq-anatomy .vq-canvas[data-dragging="true"] .vq-hand-cue {
+  opacity: 0;
+}
+
+.qq-anatomy.qq-compact .vq-hand-cue {
+  bottom: 5px;
+  left: 8px;
+  transform: scale(0.88);
+  transform-origin: bottom left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qq-anatomy .vq-hand-cue svg {
+    animation: none;
+  }
+}
+
+/* Bottom subtle live status readout */
 .qq-anatomy .vq-readout {
   position: absolute;
   bottom: 7px;
@@ -187,7 +270,7 @@
   right: 12px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   pointer-events: none;
   font-family: var(--anatomy-mono);
   font-size: 10px;
