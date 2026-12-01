@@ -32,6 +32,7 @@ export default function ConfirmationView() {
   const whatsappUrl = saved?.whatsappUrl || `https://wa.me/${config.whatsappNumber}`;
   const mapsUrl = saved?.mapsUrl || config.contact.mapsUrl;
   const address = saved?.address || config.contact.address;
+  const returnPath = saved?.returnPath || config.homePath || "/";
 
   const handleCopy = async () => {
     if (!saved?.message) return;
@@ -47,7 +48,11 @@ export default function ConfirmationView() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-up">
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
-        <div className="bg-slate-950 text-white px-6 py-8 text-center relative overflow-hidden">
+        <div
+          className={`${
+            config.uiStyle === "sharp" ? "bg-[#1a1a1a] border-b-[3px] border-brand" : "bg-slate-950"
+          } text-white px-6 py-8 text-center relative overflow-hidden`}
+        >
           <div className="hero-grid absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
           <div className="relative">
             <div className="mx-auto h-16 w-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 grid place-items-center mb-4">
@@ -70,7 +75,7 @@ export default function ConfirmationView() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 shadow-sm transition inline-flex items-center justify-center gap-2"
+              className="jd-cta-wa flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 shadow-sm transition inline-flex items-center justify-center gap-2"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Abrir WhatsApp con mi cotización
@@ -80,7 +85,7 @@ export default function ConfirmationView() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-sm py-3.5 px-4 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="jd-cta-outline rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-sm py-3.5 px-4 transition inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -143,8 +148,10 @@ export default function ConfirmationView() {
 
           <div className="pt-1 text-center">
             <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3 transition"
+              href={returnPath}
+              className={`inline-flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3 transition ${
+                config.uiStyle === "sharp" ? "uppercase tracking-wider text-xs font-bold bg-[#1a1a1a] hover:bg-neutral-800" : ""
+              }`}
             >
               Hacer otra cotización
             </Link>

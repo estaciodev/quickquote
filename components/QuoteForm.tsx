@@ -47,10 +47,11 @@ const NEXT_LABELS: Record<number, string> = {
 };
 
 const SERVICE_DIAG_COLOR: Record<string, string> = {
-  "abc-motor": "bg-blue-600",
+  "abc-motor": "bg-brand",
   frenos: "bg-red-500",
+  "pre-compra": "bg-amber-500",
   "pre-rtv": "bg-indigo-600",
-  escaner: "bg-blue-500",
+  escaner: "bg-brand",
   suspension: "bg-sky-600",
   llantas: "bg-blue-700",
   electricidad: "bg-amber-500",
@@ -97,6 +98,7 @@ function PreviewTabs({
   brandName,
   plate,
   vehicleIcon,
+  sharp = false,
 }: {
   activeTab: "anatomy" | "whatsapp";
   onSelect: (tab: "anatomy" | "whatsapp") => void;
@@ -104,12 +106,15 @@ function PreviewTabs({
   brandName: string;
   plate: string;
   vehicleIcon: VehicleIconKey;
+  sharp?: boolean;
 }) {
   return (
     <div
       role="tablist"
       aria-label="Vista del vehículo o WhatsApp"
-      className="shrink-0 flex items-stretch justify-between border-b border-slate-200 bg-slate-50/90 px-2 pt-1.5 gap-2"
+      className={`shrink-0 flex items-stretch justify-between border-b border-slate-200 px-2 pt-1.5 gap-2 ${
+        sharp ? "bg-[#fafafa]" : "bg-slate-50/90"
+      }`}
     >
       <div className="flex items-stretch gap-1">
         <button
@@ -118,6 +123,8 @@ function PreviewTabs({
           aria-selected={activeTab === "anatomy"}
           onClick={() => onSelect("anatomy")}
           className={`relative -mb-px inline-flex items-center gap-1.5 rounded-t-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer border border-b-0 ${
+            sharp ? "uppercase tracking-wider text-[11px]" : ""
+          } ${
             activeTab === "anatomy"
               ? "bg-white text-brand-dark border-slate-200 shadow-[0_-1px_3px_rgba(15,23,42,0.04)]"
               : "bg-transparent text-slate-500 border-transparent hover:text-slate-800 hover:bg-white/50"
@@ -129,7 +136,12 @@ function PreviewTabs({
           />
           <span>Auto</span>
           {activeTab === "anatomy" && (
-            <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-brand" aria-hidden="true" />
+            <span
+              className={`absolute bottom-0 h-[2px] bg-brand ${
+                sharp ? "inset-x-0" : "inset-x-2 rounded-full"
+              }`}
+              aria-hidden="true"
+            />
           )}
         </button>
 
@@ -139,6 +151,8 @@ function PreviewTabs({
           aria-selected={activeTab === "whatsapp"}
           onClick={() => onSelect("whatsapp")}
           className={`relative -mb-px inline-flex items-center gap-1.5 rounded-t-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer border border-b-0 ${
+            sharp ? "uppercase tracking-wider text-[11px]" : ""
+          } ${
             activeTab === "whatsapp"
               ? "bg-white text-emerald-700 border-slate-200 shadow-[0_-1px_3px_rgba(15,23,42,0.04)]"
               : "bg-transparent text-slate-500 border-transparent hover:text-slate-800 hover:bg-white/50"
@@ -149,7 +163,12 @@ function PreviewTabs({
           />
           <span>WhatsApp</span>
           {activeTab === "whatsapp" && (
-            <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-emerald-600" aria-hidden="true" />
+            <span
+              className={`absolute bottom-0 h-[2px] bg-emerald-600 ${
+                sharp ? "inset-x-0" : "inset-x-2 rounded-full"
+              }`}
+              aria-hidden="true"
+            />
           )}
         </button>
       </div>
@@ -324,6 +343,9 @@ export default function QuoteForm() {
     const whatsappUrl = buildWhatsAppUrl(q, config);
     const message = buildWhatsAppMessage(q, config);
 
+    const homePath = config.homePath || "/";
+    const confirmPath = homePath !== "/" ? `${homePath}/confirmacion` : "/confirmacion";
+
     try {
       const record: StoredQuoteSubmission = {
         whatsappUrl,
@@ -333,6 +355,7 @@ export default function QuoteForm() {
         mapsUrl: config.contact.mapsUrl,
         address: config.contact.address,
         customerName: q.name.trim(),
+        returnPath: homePath,
         createdAt: new Date().toISOString(),
       };
       sessionStorage.setItem(LAST_QUOTE_STORAGE_KEY, JSON.stringify(record));
@@ -341,7 +364,7 @@ export default function QuoteForm() {
     }
 
     window.open(whatsappUrl, "_blank", "noopener");
-    router.push("/confirmacion");
+    router.push(confirmPath);
   };
 
   const quickDates = dateBounds
@@ -354,6 +377,7 @@ export default function QuoteForm() {
 
   const activeStepMeta = STEPS[step - 1]!;
   const brandModelHeading = [q.brand.trim(), q.model.trim(), q.year.trim()].filter(Boolean).join(" ");
+  const isSharp = config.uiStyle === "sharp";
 
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-2.5 lg:overflow-hidden">
@@ -380,7 +404,7 @@ export default function QuoteForm() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2 text-[11px] mb-1 leading-none">
             <span className="font-bold text-slate-700 truncate">
-              <span className="font-mono text-brand mr-1.5">
+              <span className="font-mono text-brand-dark mr-1.5">
                 {step}/{TOTAL_STEPS}
               </span>
               {activeStepMeta.short}
@@ -396,7 +420,11 @@ export default function QuoteForm() {
             className="h-2 w-full rounded-full bg-slate-100 overflow-hidden"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand to-emerald-500 transition-all duration-300 ease-out"
+              className={`h-full transition-all duration-300 ease-out ${
+                config.uiStyle === "sharp"
+                  ? "bg-brand"
+                  : "rounded-full bg-gradient-to-r from-brand to-emerald-500"
+              }`}
               style={{ width: `${barWidthPct}%` }}
             />
           </div>
@@ -419,7 +447,11 @@ export default function QuoteForm() {
       {/* ============================================================
           2. VISTA MÓVIL CON PESTAÑAS [ Auto | WhatsApp ]
       ============================================================ */}
-      <div className="lg:hidden shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+      <div
+        className={`lg:hidden shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col ${
+          isSharp ? "border-t-[3px] border-t-brand" : ""
+        }`}
+      >
         <PreviewTabs
           activeTab={previewTab}
           onSelect={setPreviewTab}
@@ -427,6 +459,7 @@ export default function QuoteForm() {
           brandName={q.brand}
           plate={plateClean}
           vehicleIcon={activeVehicleIcon}
+          sharp={isSharp}
         />
 
         {previewTab === "whatsapp" ? (
@@ -452,7 +485,13 @@ export default function QuoteForm() {
           className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.08)] flex flex-col min-h-0 overflow-hidden"
         >
           {/* Cabecera compacta del paso activo */}
-          <div className="shrink-0 px-4 sm:px-5 py-2.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-slate-50/80 to-white">
+          <div
+            className={`shrink-0 px-4 sm:px-5 py-2.5 border-b border-slate-100 flex items-center justify-between gap-3 ${
+              config.uiStyle === "sharp"
+                ? "bg-white border-t-[3px] border-t-brand"
+                : "bg-gradient-to-r from-slate-50/80 to-white"
+            }`}
+          >
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 className={`h-7 w-7 shrink-0 rounded-lg font-mono text-xs font-bold grid place-items-center transition-colors ${
@@ -470,7 +509,11 @@ export default function QuoteForm() {
             </div>
 
             {step === 2 && q.services.length > 0 && (
-              <span className="shrink-0 rounded-full bg-brand/10 text-brand font-bold text-xs px-2.5 py-0.5">
+              <span
+                className={`shrink-0 bg-brand/12 text-brand-dark font-bold text-xs px-2.5 py-0.5 ${
+                  config.uiStyle === "sharp" ? "border border-brand/30 uppercase tracking-wide text-[11px]" : "rounded-full"
+                }`}
+              >
                 {q.services.length} {q.services.length === 1 ? "elegido" : "elegidos"}
               </span>
             )}
@@ -491,7 +534,11 @@ export default function QuoteForm() {
             {/* ---------------- PASO 1: TIPO DE VEHÍCULO ---------------- */}
             {step === 1 && (
               <div className="flex-1 flex flex-col gap-2.5">
-                <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2.5 auto-rows-fr">
+                <div
+                  className={`flex-1 grid gap-2.5 auto-rows-fr ${
+                    config.vehicleTypes.length === 4 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"
+                  }`}
+                >
                   {config.vehicleTypes.map((v, idx) => {
                     const active = q.vehicleType === v.id;
                     const isLastSingle =
@@ -515,7 +562,11 @@ export default function QuoteForm() {
                         }`}
                       >
                         {active && (
-                          <span className="absolute top-2.5 right-2.5 h-5 w-5 rounded-full bg-brand text-white grid place-items-center shadow-xs">
+                          <span
+                            className={`absolute top-2.5 right-2.5 h-5 w-5 ${
+                              isSharp ? "rounded-none" : "rounded-full"
+                            } bg-brand text-white grid place-items-center shadow-xs`}
+                          >
                             <CheckIcon className="h-3 w-3" />
                           </span>
                         )}
@@ -640,7 +691,11 @@ export default function QuoteForm() {
                             }`}
                           >
                             {active && (
-                              <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full bg-brand text-white grid place-items-center">
+                              <span
+                                className={`absolute top-1 right-1 h-3.5 w-3.5 ${
+                                  isSharp ? "rounded-none" : "rounded-full"
+                                } bg-brand text-white grid place-items-center`}
+                              >
                                 <CheckIcon className="h-2 w-2" />
                               </span>
                             )}
@@ -965,7 +1020,7 @@ export default function QuoteForm() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="rounded-xl bg-brand hover:bg-brand-dark active:scale-[.99] text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2 shadow-sm transition inline-flex items-center gap-2 cursor-pointer"
+                className="jd-cta-btn rounded-xl bg-brand hover:bg-brand-dark active:scale-[.99] text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2 shadow-sm transition inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>{NEXT_LABELS[step]}</span>
                 <span aria-hidden="true">→</span>
@@ -973,7 +1028,7 @@ export default function QuoteForm() {
             ) : (
               <button
                 type="submit"
-                className="rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[.99] text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2 shadow-md shadow-emerald-900/15 transition inline-flex items-center gap-2 cursor-pointer"
+                className="jd-cta-wa rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[.99] text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2 shadow-md shadow-emerald-900/15 transition inline-flex items-center gap-2 cursor-pointer"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Enviar cotización por WhatsApp</span>
@@ -985,7 +1040,11 @@ export default function QuoteForm() {
         {/* ============================================================
             COLUMNA DERECHA (ESCRITORIO): TARJETA CON PESTAÑAS [ Auto | WhatsApp ]
         ============================================================ */}
-        <aside className="hidden lg:flex flex-col min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.08)] overflow-hidden">
+        <aside
+          className={`hidden lg:flex flex-col min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.08)] overflow-hidden ${
+            isSharp ? "border-t-[3px] border-t-brand" : ""
+          }`}
+        >
           <PreviewTabs
             activeTab={previewTab}
             onSelect={setPreviewTab}
@@ -993,6 +1052,7 @@ export default function QuoteForm() {
             brandName={q.brand}
             plate={plateClean}
             vehicleIcon={activeVehicleIcon}
+            sharp={isSharp}
           />
 
           <div className="flex-1 min-h-0 flex flex-col">

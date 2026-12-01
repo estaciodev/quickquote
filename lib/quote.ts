@@ -29,6 +29,7 @@ export type StoredQuoteSubmission = {
   mapsUrl: string;
   address: string;
   customerName: string;
+  returnPath?: string;
   createdAt: string;
 };
 

@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, Suspense, useContext, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/config/site.config";
+import { jdSiteConfig } from "@/config/clients/jd.config";
 import { darkenHex } from "@/lib/quote";
 
 const SiteConfigContext = createContext<SiteConfig>(siteConfig);
@@ -11,11 +12,35 @@ export function useSiteConfig() {
   return useContext(SiteConfigContext);
 }
 
-function PreviewParamsSync({ onChange }: { onChange: (cfg: SiteConfig) => void }) {
+function getBaseConfigForPath(pathname: string | null): SiteConfig {
+  if (pathname && (pathname === "/jd" || pathname.startsWith("/jd/"))) {
+    return jdSiteConfig;
+  }
+  return siteConfig;
+}
+
+function applyThemeVars(cfg: SiteConfig) {
+  document.body.style.setProperty("--brand", cfg.colors.primary);
+  document.body.style.setProperty("--brand-dark", cfg.colors.primaryDark);
+  document.body.style.setProperty("--accent", cfg.colors.accent);
+  document.body.style.setProperty("--surface", cfg.colors.background);
+}
+
+function PreviewParamsSync({
+  baseConfig,
+  onChange,
+}: {
+  baseConfig: SiteConfig;
+  onChange: (cfg: SiteConfig) => void;
+}) {
   const params = useSearchParams();
 
   useEffect(() => {
-    if (!siteConfig.allowPreviewParams) return;
+    if (!baseConfig.allowPreviewParams) {
+      onChange(baseConfig);
+      applyThemeVars(baseConfig);
+      return;
+    }
 
     const taller = params.get("taller")?.trim();
     const sector = params.get("sector")?.trim();
@@ -27,52 +52,56 @@ function PreviewParamsSync({ onChange }: { onChange: (cfg: SiteConfig) => void }
 
     const hasOverride = Boolean(taller || sector || direccion || tel || wa || horario || colorParam);
     if (!hasOverride) {
-      onChange(siteConfig);
-      document.body.style.setProperty("--brand", siteConfig.colors.primary);
-      document.body.style.setProperty("--brand-dark", siteConfig.colors.primaryDark);
+      onChange(baseConfig);
+      applyThemeVars(baseConfig);
       return;
     }
 
     const validColor = colorParam && /^[0-9a-fA-F]{6}$/.test(colorParam) ? `#${colorParam}` : null;
-    const primary = validColor ?? siteConfig.colors.primary;
-    const primaryDark = validColor ? darkenHex(primary, 24) : siteConfig.colors.primaryDark;
+    const primary = validColor ?? baseConfig.colors.primary;
+    const primaryDark = validColor ? darkenHex(primary, 24) : baseConfig.colors.primaryDark;
 
     const merged: SiteConfig = {
-      ...siteConfig,
-      businessName: taller || siteConfig.businessName,
-      logo: taller && params.get("logo") !== "keep" ? null : siteConfig.logo,
-      whatsappNumber: wa && wa.length >= 9 ? wa : siteConfig.whatsappNumber,
+      ...baseConfig,
+      businessName: taller || baseConfig.businessName,
+      logo: taller && params.get("logo") !== "keep" ? null : baseConfig.logo,
+      whatsappNumber: wa && wa.length >= 9 ? wa : baseConfig.whatsappNumber,
       colors: {
-        ...siteConfig.colors,
+        ...baseConfig.colors,
         primary,
         primaryDark,
       },
       contact: {
-        ...siteConfig.contact,
-        sector: sector || siteConfig.contact.sector,
-        address: direccion || (sector ? `${sector}, Quito` : siteConfig.contact.address),
-        phone: tel || siteConfig.contact.phone,
-        hours: horario || siteConfig.contact.hours,
+        ...baseConfig.contact,
+        sector: sector || baseConfig.contact.sector,
+        address: direccion || (sector ? `${sector}, Quito` : baseConfig.contact.address),
+        phone: tel || baseConfig.contact.phone,
+        hours: horario || baseConfig.contact.hours,
       },
     };
 
     onChange(merged);
-
-    document.body.style.setProperty("--brand", merged.colors.primary);
-    document.body.style.setProperty("--brand-dark", merged.colors.primaryDark);
+    applyThemeVars(merged);
     document.title = `${merged.businessName} · Cotización por WhatsApp`;
-  }, [params, onChange]);
+  }, [baseConfig, params, onChange]);
 
   return null;
 }
 
 export default function SiteConfigProvider({ children }: { children: React.ReactNode }) {
-  const [config, setConfig] = useState<SiteConfig>(siteConfig);
+  const pathname = usePathname();
+  const baseConfig = getBaseConfigForPath(pathname);
+  const [config, setConfig] = useState<SiteConfig>(baseConfig);
+
+  useEffect(() => {
+    setConfig(baseConfig);
+    applyThemeVars(baseConfig);
+  }, [baseConfig]);
 
   return (
     <SiteConfigContext.Provider value={config}>
       <Suspense fallback={null}>
-        <PreviewParamsSync onChange={setConfig} />
+        <PreviewParamsSync baseConfig={baseConfig} onChange={setConfig} />
       </Suspense>
       {children}
     </SiteConfigContext.Provider>

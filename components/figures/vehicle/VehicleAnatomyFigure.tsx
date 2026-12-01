@@ -123,7 +123,7 @@ export default function VehicleAnatomyFigure({
   const hasAC = services.includes("aire");
   const hasPaint = services.includes("pintura");
   const hasWash = services.includes("lavado");
-  const hasRTV = services.includes("pre-rtv");
+  const hasRTV = services.includes("pre-rtv") || services.includes("pre-compra");
   const isUrgent = quote.urgency === "urgente";
 
   const [manualLift, setManualLift] = React.useState(false);

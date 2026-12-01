@@ -56,6 +56,18 @@ export type SiteConfig = {
   tagline: string;
   badgeText: string;
   logo: string | null;
+  /** "square" para ícono cuadrado (default), "wordmark" para logo horizontal ancho */
+  logoStyle?: "square" | "wordmark";
+  /** "dark" (default grafito) o "light" (blanco con franja superior de marca) */
+  headerTheme?: "dark" | "light";
+  /** "rounded" (default moderno) o "sharp" (cuadrado arquitectónico estilo JD) */
+  uiStyle?: "rounded" | "sharp";
+  /** Ruta base para enlaces internos (ej. "/" o "/jd") */
+  homePath?: string;
+  /** Web oficial actual del taller (opcional, útil para propuestas integradas) */
+  websiteUrl?: string;
+  /** Insignia verificada extra en cabecera (ej. "191k en YouTube") */
+  highlightBadge?: string;
   whatsappNumber: string;
   colors: {
     primary: string;

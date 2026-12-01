@@ -30,6 +30,96 @@ body {
   background-size: 32px 32px;
 }
 
+/* Fondo geométrico diagonal sutil inspirado en serviciosautomotricesjd.com */
+.jd-diagonal-bg {
+  background-color: #f4f5f6;
+  background-image: linear-gradient(
+    112deg,
+    #f6f7f8 0%,
+    #f6f7f8 34%,
+    #ffffff 34.1%,
+    #ffffff 68%,
+    #eff1f3 68.1%,
+    #eff1f3 100%
+  );
+}
+
+/* Estilo cuadrado arquitectónico (solo activo en rutas con uiStyle: "sharp", como /jd) */
+[data-ui-style="sharp"] .rounded-3xl,
+[data-ui-style="sharp"] .rounded-2xl,
+[data-ui-style="sharp"] .rounded-xl,
+[data-ui-style="sharp"] .rounded-lg,
+[data-ui-style="sharp"] .rounded-md,
+[data-ui-style="sharp"] .rounded {
+  border-radius: 0px !important;
+}
+
+[data-ui-style="sharp"] .rounded-t-xl {
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+}
+
+[data-ui-style="sharp"] [role="progressbar"],
+[data-ui-style="sharp"] [role="progressbar"] > div {
+  border-radius: 0px !important;
+}
+
+/* Mantener la burbuja de chat fiel a WhatsApp incluso en estilo cuadrado */
+[data-ui-style="sharp"] .whatsapp-chat-bg > div {
+  border-radius: 8px 2px 8px 8px !important;
+}
+
+/* Selección activa inspirada en el botón "AGENDA UNA CITA HOY" de JD: borde + sombra sólida naranja */
+[data-ui-style="sharp"] button[aria-pressed="true"] {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  box-shadow: 3px 3px 0 var(--brand) !important;
+  background-color: #ffffff !important;
+}
+
+/* Botones rectangulares con sombra sólida arquitectónica característica de JD */
+[data-ui-style="sharp"] .jd-cta-btn {
+  border-radius: 0px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 3px 3px 0 #1a1a1a;
+}
+
+[data-ui-style="sharp"] .jd-cta-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+[data-ui-style="sharp"] .jd-cta-wa {
+  border-radius: 0px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 3px 3px 0 #047857;
+}
+
+[data-ui-style="sharp"] .jd-cta-wa:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #047857;
+}
+
+[data-ui-style="sharp"] .jd-cta-outline {
+  border-radius: 0px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1.5px solid var(--brand) !important;
+  background-color: #ffffff !important;
+  color: #1a1a1a !important;
+  box-shadow: 3px 3px 0 var(--brand);
+}
+
+[data-ui-style="sharp"] .jd-cta-outline:hover {
+  background-color: #fff7f0 !important;
+}
+
+[data-ui-style="sharp"] .jd-cta-outline:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--brand);
+}
+
 .whatsapp-chat-bg {
   background-color: #ece5dd;
   background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
