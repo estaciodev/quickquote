@@ -7,6 +7,7 @@ import { ClockIcon, ExternalLinkIcon, PhoneIcon, ShieldCheckIcon, StarIcon, What
 export default function Header({ compact = false }: { compact?: boolean }) {
   const config = useSiteConfig();
   const isLight = config.headerTheme === "light";
+  const isForest = config.headerTheme === "forest";
   const isSharp = config.uiStyle === "sharp";
   const isWordmark = config.logoStyle === "wordmark";
   const homeHref = config.homePath || "/";
@@ -18,6 +19,117 @@ export default function Header({ compact = false }: { compact?: boolean }) {
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+  // Cabecera de 2 niveles verde bosque degradado + barra superior negra estilo www.faconza.com
+  if (isForest) {
+    return (
+      <header className="shrink-0 sticky top-0 z-30 text-white shadow-sm">
+        {/* Franja superior negra fiel al #bloc-0 de faconza.com */}
+        <div className="bg-black border-b border-white/10 text-[11px] text-neutral-300">
+          <div className="max-w-7xl mx-auto px-3 sm:px-5 h-7 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 truncate">
+              <span className="font-semibold text-white">Teléfonos:</span>
+              {config.contact.landline && (
+                <>
+                  <a
+                    href={`tel:${config.contact.landline.replace(/[^\d+]/g, "")}`}
+                    className="hidden sm:inline font-mono hover:text-white transition"
+                  >
+                    {config.contact.landline}
+                  </a>
+                  <span className="hidden sm:inline text-neutral-500">—</span>
+                </>
+              )}
+              <a
+                href={`tel:${config.contact.phone.replace(/\s/g, "")}`}
+                className="font-mono font-semibold text-[#FFF0C0] hover:underline"
+              >
+                {config.contact.phone}
+              </a>
+            </div>
+            {config.contact.email && (
+              <a
+                href={`mailto:${config.contact.email}`}
+                className="shrink-0 hover:text-white transition hidden sm:inline"
+              >
+                <strong className="text-white">Email:</strong> {config.contact.email}
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Barra principal con degradado oficial .background-menu de faconza.com */}
+        <div
+          style={{ background: "linear-gradient(72deg, #004917, #00180A)" }}
+          className="border-b-2 border-[#F26328]/85"
+        >
+          <div
+            className={`max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-3 ${
+              compact ? "h-13 sm:h-14" : "h-16"
+            }`}
+          >
+            <Link
+              href={homeHref}
+              className="flex items-center gap-3 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F26328] rounded-lg"
+            >
+              {config.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={config.logo}
+                  alt={config.businessName}
+                  className="h-9 sm:h-10 w-auto object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                />
+              ) : (
+                <span className="font-extrabold text-base text-white truncate">
+                  {config.businessName}
+                </span>
+              )}
+              <div className="hidden sm:block min-w-0">
+                <span className="block font-bold text-sm tracking-tight text-white leading-tight truncate">
+                  {config.businessName}
+                </span>
+                <span className="block text-[11px] text-emerald-200/85 truncate">
+                  {config.contact.sector}
+                </span>
+              </div>
+            </Link>
+
+            {compact && config.highlightBadge && (
+              <div className="hidden xl:flex items-center gap-2 text-xs font-semibold text-[#FFF0C0] bg-black/25 border border-white/15 rounded-full px-3.5 py-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F26328] shrink-0" aria-hidden="true" />
+                <span>{config.highlightBadge}</span>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 shrink-0">
+              {config.websiteUrl && (
+                <a
+                  href={config.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition"
+                >
+                  Sitio web
+                  <ExternalLinkIcon className="h-3 w-3" />
+                </a>
+              )}
+
+              <a
+                href={`https://wa.me/${config.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escribir directo por WhatsApp"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#36B44A] hover:bg-[#2b903b] px-3 sm:px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   // Cabecera de 2 niveles limpia y cuadrada estilo serviciosautomotricesjd.com
   if (isLight && isSharp) {

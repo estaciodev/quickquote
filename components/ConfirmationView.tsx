@@ -49,8 +49,17 @@ export default function ConfirmationView() {
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-up">
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
         <div
+          style={
+            config.headerTheme === "forest"
+              ? { background: "linear-gradient(72deg, #004917, #00180A)" }
+              : undefined
+          }
           className={`${
-            config.uiStyle === "sharp" ? "bg-[#1a1a1a] border-b-[3px] border-brand" : "bg-slate-950"
+            config.headerTheme === "forest"
+              ? "border-b-[3px] border-[#F26328]"
+              : config.uiStyle === "sharp"
+              ? "bg-[#1a1a1a] border-b-[3px] border-brand"
+              : "bg-slate-950"
           } text-white px-6 py-8 text-center relative overflow-hidden`}
         >
           <div className="hero-grid absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />

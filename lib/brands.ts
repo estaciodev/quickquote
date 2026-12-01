@@ -5,6 +5,8 @@ export type BrandAsset = {
 };
 
 const BRAND_LOGO_MAP: Record<string, string> = {
+  landrover: "/brands/land-rover.png",
+  rangerover: "/brands/land-rover.png",
   chevrolet: "/brands/chevrolet.png",
   kia: "/brands/kia.png",
   hyundai: "/brands/hyundai.png",
@@ -19,6 +21,9 @@ const BRAND_LOGO_MAP: Record<string, string> = {
   vw: "/brands/volkswagen.png",
   mitsubishi: "/brands/mitsubishi.png",
   renault: "/brands/renault.png",
+  bmw: "/brands/bmw.png",
+  mercedesbenz: "/brands/mercedes-benz.png",
+  mercedes: "/brands/mercedes-benz.png",
 };
 
 export function normalizeBrandKey(brand: string): string {

@@ -4,6 +4,7 @@ import { createContext, Suspense, useContext, useEffect, useState } from "react"
 import { usePathname, useSearchParams } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/config/site.config";
 import { jdSiteConfig } from "@/config/clients/jd.config";
+import { faconzaSiteConfig } from "@/config/clients/faconza.config";
 import { darkenHex } from "@/lib/quote";
 
 const SiteConfigContext = createContext<SiteConfig>(siteConfig);
@@ -15,6 +16,9 @@ export function useSiteConfig() {
 function getBaseConfigForPath(pathname: string | null): SiteConfig {
   if (pathname && (pathname === "/jd" || pathname.startsWith("/jd/"))) {
     return jdSiteConfig;
+  }
+  if (pathname && (pathname === "/faconza" || pathname.startsWith("/faconza/"))) {
+    return faconzaSiteConfig;
   }
   return siteConfig;
 }
