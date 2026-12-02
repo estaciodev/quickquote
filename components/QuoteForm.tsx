@@ -48,6 +48,8 @@ const NEXT_LABELS: Record<number, string> = {
 
 const SERVICE_DIAG_COLOR: Record<string, string> = {
   "abc-motor": "bg-brand",
+  embrague: "bg-brand",
+  distribucion: "bg-brand",
   frenos: "bg-red-500",
   "pre-compra": "bg-amber-500",
   "pre-rtv": "bg-indigo-600",

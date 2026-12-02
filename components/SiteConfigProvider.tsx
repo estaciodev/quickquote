@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/config/site.config";
 import { jdSiteConfig } from "@/config/clients/jd.config";
 import { faconzaSiteConfig } from "@/config/clients/faconza.config";
+import { motorStudioSiteConfig } from "@/config/clients/motor-studio.config";
 import { darkenHex } from "@/lib/quote";
 
 const SiteConfigContext = createContext<SiteConfig>(siteConfig);
@@ -19,6 +20,9 @@ function getBaseConfigForPath(pathname: string | null): SiteConfig {
   }
   if (pathname && (pathname === "/faconza" || pathname.startsWith("/faconza/"))) {
     return faconzaSiteConfig;
+  }
+  if (pathname && (pathname === "/motor-studio" || pathname.startsWith("/motor-studio/"))) {
+    return motorStudioSiteConfig;
   }
   return siteConfig;
 }

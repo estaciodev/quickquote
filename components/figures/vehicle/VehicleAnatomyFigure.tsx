@@ -114,7 +114,10 @@ export default function VehicleAnatomyFigure({
   const clipUid = React.useMemo(() => rawUid.replace(/[^a-zA-Z0-9_-]/g, ""), [rawUid]);
 
   const services = quote.services;
-  const hasEngine = services.includes("abc-motor");
+  const hasEngine =
+    services.includes("abc-motor") ||
+    services.includes("embrague") ||
+    services.includes("distribucion");
   const hasBrakes = services.includes("frenos");
   const hasSuspension = services.includes("suspension");
   const hasTires = services.includes("llantas");

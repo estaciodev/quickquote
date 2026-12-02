@@ -6,7 +6,7 @@ import { ClockIcon, ExternalLinkIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon } f
 export default function Footer({ compact = false }: { compact?: boolean }) {
   const config = useSiteConfig();
   const c = config.contact;
-  const isCustomBrand = config.headerTheme === "light";
+  const isCustomBrand = config.headerTheme === "light" || config.headerTheme === "carbon";
   const isForest = config.headerTheme === "forest";
   const accentIconCls = isForest ? "text-[#F26328]" : isCustomBrand ? "text-brand" : "text-amber-400";
   const accentLinkCls = isForest

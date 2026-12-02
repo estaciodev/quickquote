@@ -8,6 +8,7 @@ export default function Header({ compact = false }: { compact?: boolean }) {
   const config = useSiteConfig();
   const isLight = config.headerTheme === "light";
   const isForest = config.headerTheme === "forest";
+  const isCarbon = config.headerTheme === "carbon";
   const isSharp = config.uiStyle === "sharp";
   const isWordmark = config.logoStyle === "wordmark";
   const homeHref = config.homePath || "/";
@@ -19,6 +20,96 @@ export default function Header({ compact = false }: { compact?: boolean }) {
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+  // Cabecera motorsport negro carbón + línea roja carmesí estilo motorstudiotallerautomotriz.com
+  if (isCarbon) {
+    return (
+      <header className="shrink-0 sticky top-0 z-30 text-white shadow-sm">
+        {/* Franja superior carbón con dirección Capelo + teléfono */}
+        <div className="bg-[#0e0e0e] border-b border-white/10 text-[11px] text-neutral-400">
+          <div className="max-w-7xl mx-auto px-3 sm:px-5 h-7 flex items-center justify-between gap-3">
+            <span className="truncate uppercase tracking-wider font-semibold text-neutral-300 text-[10.5px]">
+              {config.contact.address}
+              {config.contact.hours && (
+                <>
+                  <span className="hidden md:inline text-neutral-600 mx-2">|</span>
+                  <span className="hidden md:inline text-neutral-400 font-normal normal-case tracking-normal">
+                    {config.contact.hours}
+                  </span>
+                </>
+              )}
+            </span>
+            <a
+              href={`tel:${config.contact.phone.replace(/\s/g, "")}`}
+              className="shrink-0 inline-flex items-center gap-1.5 font-mono font-bold text-white hover:text-brand transition"
+            >
+              <PhoneIcon className="h-3 w-3 text-brand" />
+              <span>{config.contact.phone}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Barra principal negro carbón #181818 con logo cromado + rojo y acento inferior carmesí */}
+        <div className="bg-[#181818] border-b-[3px] border-brand">
+          <div
+            className={`max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-3 ${
+              compact ? "h-13 sm:h-14" : "h-16"
+            }`}
+          >
+            <Link
+              href={homeHref}
+              className="flex items-center gap-3 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              {config.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={config.logo}
+                  alt={config.businessName}
+                  className="h-8 sm:h-9 w-auto max-w-[165px] sm:max-w-[195px] object-contain shrink-0"
+                />
+              ) : (
+                <span className="font-extrabold text-base uppercase tracking-wider text-white truncate">
+                  {config.businessName}
+                </span>
+              )}
+            </Link>
+
+            {compact && config.highlightBadge && (
+              <div className="hidden xl:flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-widest text-neutral-300">
+                <span className="h-[3px] w-5 bg-brand shrink-0" aria-hidden="true" />
+                <span>{config.highlightBadge}</span>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 shrink-0">
+              {config.websiteUrl && (
+                <a
+                  href={config.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden md:inline-flex items-center gap-1.5 border border-white/20 bg-white/5 hover:border-brand hover:text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-neutral-200 transition"
+                >
+                  Sitio web
+                  <ExternalLinkIcon className="h-3 w-3" />
+                </a>
+              )}
+
+              <a
+                href={`https://wa.me/${config.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escribir directo por WhatsApp"
+                className="inline-flex items-center gap-1.5 bg-brand hover:bg-brand-dark px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white transition"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   // Cabecera de 2 niveles verde bosque degradado + barra superior negra estilo www.faconza.com
   if (isForest) {

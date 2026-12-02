@@ -20,7 +20,11 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
   const config = useSiteConfig();
   const [embedded, setEmbedded] = useState(false);
 
-  const isSurveyHome = pathname === "/" || pathname === "/jd" || pathname === "/faconza";
+  const isSurveyHome =
+    pathname === "/" ||
+    pathname === "/jd" ||
+    pathname === "/faconza" ||
+    pathname === "/motor-studio";
 
   const themeVars = {
     "--brand": config.colors.primary,

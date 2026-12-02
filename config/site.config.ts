@@ -58,8 +58,8 @@ export type SiteConfig = {
   logo: string | null;
   /** "square" para ícono cuadrado (default), "wordmark" para logo horizontal ancho */
   logoStyle?: "square" | "wordmark";
-  /** "dark" (default grafito), "light" (blanco estilo JD) o "forest" (verde oscuro degradado estilo Faconza) */
-  headerTheme?: "dark" | "light" | "forest";
+  /** "dark" (default grafito), "light" (blanco estilo JD), "forest" (verde bosque Faconza) o "carbon" (negro carbón + rojo Motor Studio) */
+  headerTheme?: "dark" | "light" | "forest" | "carbon";
   /** "rounded" (default moderno) o "sharp" (cuadrado arquitectónico estilo JD) */
   uiStyle?: "rounded" | "sharp";
   /** Ruta base para enlaces internos (ej. "/" o "/jd") */
