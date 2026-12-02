@@ -24,7 +24,8 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     pathname === "/" ||
     pathname === "/jd" ||
     pathname === "/faconza" ||
-    pathname === "/motor-studio";
+    pathname === "/motor-studio" ||
+    pathname === "/expert-frenos";
 
   const themeVars = {
     "--brand": config.colors.primary,

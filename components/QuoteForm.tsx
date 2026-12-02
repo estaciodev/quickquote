@@ -51,6 +51,8 @@ const SERVICE_DIAG_COLOR: Record<string, string> = {
   embrague: "bg-brand",
   distribucion: "bg-brand",
   frenos: "bg-red-500",
+  rectificacion: "bg-red-600",
+  servofreno: "bg-red-700",
   "pre-compra": "bg-amber-500",
   "pre-rtv": "bg-indigo-600",
   escaner: "bg-brand",

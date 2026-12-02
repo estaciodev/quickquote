@@ -8,10 +8,15 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
   const c = config.contact;
   const isCustomBrand = config.headerTheme === "light" || config.headerTheme === "carbon";
   const isForest = config.headerTheme === "forest";
-  const accentIconCls = isForest ? "text-[#F26328]" : isCustomBrand ? "text-brand" : "text-amber-400";
+  const isNavy = config.headerTheme === "navy";
+  const accentIconCls = isForest
+    ? "text-[#F26328]"
+    : isNavy || isCustomBrand
+    ? "text-brand"
+    : "text-amber-400";
   const accentLinkCls = isForest
     ? "text-[#F26328] hover:opacity-85"
-    : isCustomBrand
+    : isNavy || isCustomBrand
     ? "text-brand hover:opacity-85"
     : "text-amber-400 hover:text-amber-300";
 
@@ -19,7 +24,9 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
     return (
       <footer
         className={`shrink-0 hidden lg:block border-t ${
-          isForest
+          isNavy
+            ? "bg-[#0B2154] text-slate-200 border-[#17357a]"
+            : isForest
             ? "bg-[#00180A] text-emerald-100/80 border-emerald-950"
             : isCustomBrand
             ? "bg-[#1a1a1a] text-neutral-300 border-neutral-800"
@@ -89,7 +96,9 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
   return (
     <footer
       className={`${
-        isForest
+        isNavy
+          ? "bg-[#0B2154] border-[#17357a]"
+          : isForest
           ? "bg-[#00180A] border-emerald-950"
           : isCustomBrand
           ? "bg-[#1a1a1a] border-neutral-800"

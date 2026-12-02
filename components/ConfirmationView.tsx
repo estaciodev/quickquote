@@ -55,7 +55,9 @@ export default function ConfirmationView() {
               : undefined
           }
           className={`${
-            config.headerTheme === "forest"
+            config.headerTheme === "navy"
+              ? "bg-[#0B2154] border-b-[3px] border-brand"
+              : config.headerTheme === "forest"
               ? "border-b-[3px] border-[#F26328]"
               : config.uiStyle === "sharp"
               ? "bg-[#1a1a1a] border-b-[3px] border-brand"

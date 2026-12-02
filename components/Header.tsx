@@ -9,6 +9,7 @@ export default function Header({ compact = false }: { compact?: boolean }) {
   const isLight = config.headerTheme === "light";
   const isForest = config.headerTheme === "forest";
   const isCarbon = config.headerTheme === "carbon";
+  const isNavy = config.headerTheme === "navy";
   const isSharp = config.uiStyle === "sharp";
   const isWordmark = config.logoStyle === "wordmark";
   const homeHref = config.homePath || "/";
@@ -20,6 +21,104 @@ export default function Header({ compact = false }: { compact?: boolean }) {
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+  // Cabecera negro + azul marino (#0B2154) + rojo caliper (#D81324) estilo expertfrenos.com
+  if (isNavy) {
+    return (
+      <header className="shrink-0 sticky top-0 z-30 text-white shadow-sm">
+        {/* Franja superior azul marino oficial con sedes y rescate 24/7 */}
+        <div className="bg-[#0B2154] border-b border-white/10 text-[11px] text-slate-200">
+          <div className="max-w-7xl mx-auto px-3 sm:px-5 h-7 flex items-center justify-between gap-3">
+            <span className="truncate font-medium">
+              {config.contact.sector}
+              {config.contact.hours && (
+                <>
+                  <span className="hidden md:inline text-white/30 mx-2">|</span>
+                  <span className="hidden md:inline text-slate-300">{config.contact.hours}</span>
+                </>
+              )}
+            </span>
+            <a
+              href={`tel:${config.contact.phone.replace(/\s/g, "")}`}
+              className="shrink-0 inline-flex items-center gap-1.5 font-semibold hover:text-white transition"
+            >
+              <span className="hidden sm:inline text-red-300 uppercase tracking-wider text-[10px] font-bold">
+                Rescate 24/7:
+              </span>
+              <span className="font-mono font-bold text-white">{config.contact.phone}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Barra principal negra (#000000) para integrar sin bordes el emblema 3D cromado de Expert Frenos */}
+        <div className="bg-black border-b-[3px] border-brand">
+          <div
+            className={`max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-3 ${
+              compact ? "h-13 sm:h-14" : "h-16"
+            }`}
+          >
+            <Link
+              href={homeHref}
+              className="flex items-center gap-2.5 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
+            >
+              {config.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={config.logo}
+                  alt={config.businessName}
+                  className="h-10 sm:h-11 w-auto max-w-[140px] object-contain shrink-0 mix-blend-lighten"
+                />
+              ) : (
+                <span className="font-extrabold text-base text-white truncate">
+                  {config.businessName}
+                </span>
+              )}
+              <div className="hidden sm:block min-w-0">
+                <span className="block font-extrabold text-xs uppercase tracking-widest text-white leading-tight truncate">
+                  Tecnicentro Automotriz
+                </span>
+                <span className="block text-[11px] text-slate-400 truncate">
+                  Llano Grande · Calderón
+                </span>
+              </div>
+            </Link>
+
+            {compact && config.highlightBadge && (
+              <div className="hidden xl:flex items-center gap-2 text-xs font-semibold text-slate-200 bg-[#0B2154]/80 border border-white/15 rounded-full px-3.5 py-1">
+                <span className="h-2 w-2 rounded-full bg-brand shrink-0" aria-hidden="true" />
+                <span>{config.highlightBadge}</span>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2 shrink-0">
+              {config.websiteUrl && (
+                <a
+                  href={config.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 hover:border-brand hover:bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 transition"
+                >
+                  Sitio web
+                  <ExternalLinkIcon className="h-3 w-3" />
+                </a>
+              )}
+
+              <a
+                href={`https://wa.me/${config.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escribir directo por WhatsApp"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-dark px-3 sm:px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   // Cabecera motorsport negro carbón + línea roja carmesí estilo motorstudiotallerautomotriz.com
   if (isCarbon) {

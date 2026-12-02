@@ -118,7 +118,10 @@ export default function VehicleAnatomyFigure({
     services.includes("abc-motor") ||
     services.includes("embrague") ||
     services.includes("distribucion");
-  const hasBrakes = services.includes("frenos");
+  const hasBrakes =
+    services.includes("frenos") ||
+    services.includes("rectificacion") ||
+    services.includes("servofreno");
   const hasSuspension = services.includes("suspension");
   const hasTires = services.includes("llantas");
   const hasScanner = services.includes("escaner");
